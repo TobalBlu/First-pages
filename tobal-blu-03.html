@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Mi página que recuerda</title>
+    <style>
+      body {
+        background: black;
+        color: white;
+        font-family: Arial;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        transition: background 0.5s;
+      }
+      h1 {
+        font-size: 60px;
+        margin: 0;
+      }
+      p {
+        font-size: 30px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="titulo">Tobal Blu</h1>
+    <p id="mensaje">Haz clic en el título</p>
+
+    <script>
+      // 1. Miramos si ya hay un nombre guardado
+      let nombreGuardado = localStorage.getItem("miNombre");
+
+      // 2. Si no hay, preguntamos
+      if (!nombreGuardado) {
+        const tuNombre = prompt("¿Cuál es tu nombre?");
+        if (tuNombre && tuNombre.trim() !== "") {
+          localStorage.setItem("miNombre", tuNombre);
+          nombreGuardado = tuNombre;
+        }
+      }
+
+      // 3. Ponemos el nombre arriba
+      if (nombreGuardado) {
+        document.getElementById("titulo").textContent = nombreGuardado;
+      }
+
+      // 4. Cambio de colores al hacer clic
+      const colores = ["black", "yellow", "deeppink"];
+      const nombres = ["Negro", "Amarillo", "Rosa fuerte"];
+      let i = 0;
+
+      document.getElementById("titulo").addEventListener("click", function () {
+        i = (i + 1) % colores.length;
+        document.body.style.background = colores[i];
+        document.getElementById("mensaje").textContent = "Ahora es " + nombres[i];
+      });
+    </script>
+  </body>
+</html>
